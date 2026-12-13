@@ -145,7 +145,7 @@ const LoginPage = ({onLogin}) => {
 
           <ReCAPTCHA
             ref={recaptchaRef}
-            sitekey="6LfE4cMqAAAAAHh124xngI4Qs-MBoRlgYifmuGDH"
+            sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
             
           />
 
