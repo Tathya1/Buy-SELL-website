@@ -66,11 +66,17 @@ This is an exclusive Buy-Sell web application designed for the IIIT community. T
 - ChakraUI installed
 
 ## Environment Variables
-Create a `.env` file in the backend directory and configure the following:
-- MongoDB connection string
-- JWT Secret Key
-- Recaptcha API keys 
-- AI Chatbot API keys 
+Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in:
+
+| Variable | Where | What |
+|---|---|---|
+| `MONGO_URI` | backend | MongoDB connection string |
+| `JWT_SECRET` | backend | secret used to sign login tokens |
+| `RECAPTCHA_SECRET_KEY` | backend | Google reCAPTCHA **secret** key (server-side verification) |
+| `GOOGLE_API_KEY` | backend | API key for the AI support chatbot |
+| `VITE_RECAPTCHA_SITE_KEY` | frontend | Google reCAPTCHA **site** key (public, shown in the login page) |
+
+`.env` files are git-ignored; never commit real keys.
 
 ## Security Measures
 - Secure password storage with bcrypt hashing

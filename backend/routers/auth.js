@@ -79,12 +79,17 @@ authRouter.post("/signup", async (req, res) => {
   }
 
   
+  // The secret must never be in source control: it is read from backend/.env (see .env.example).
+  if (!process.env.RECAPTCHA_SECRET_KEY) {
+      console.error("RECAPTCHA_SECRET_KEY is not set; refusing logins");
+      return res.status(500).json({ error: "reCAPTCHA is not configured on the server" });
+  }
   const recaptchaResponse = await axios.post(
     "https://www.google.com/recaptcha/api/siteverify",
     null,
     {
         params: {
-            secret: "6LfE4cMqAAAAAKitAJLBa0pF0d2roCd7dv8cav70",
+            secret: process.env.RECAPTCHA_SECRET_KEY,
             response: recaptchaToken,
         },
     }
